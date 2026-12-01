@@ -26,12 +26,13 @@
     },
     "autoload": {
         "psr-4": {
-            "Ernestdefoe\\Mosaic\\": "src/"
-        }
+            "ErnestDefoe\\Mosaic\\": "src/"
+        },
+        "files": ["compat.php"]
     },
     "autoload-dev": {
         "psr-4": {
-            "Ernestdefoe\\Mosaic\\Tests\\": "tests/"
+            "ErnestDefoe\\Mosaic\\Tests\\": "tests/"
         }
     },
     "extra": {

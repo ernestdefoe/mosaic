@@ -9,7 +9,7 @@
  * that was distributed with this source code.
  */
 
-namespace Ernestdefoe\Mosaic\Api;
+namespace ErnestDefoe\Mosaic\Api;
 
 use Flarum\Settings\SettingsRepositoryInterface;
 use Psr\Log\LoggerInterface;

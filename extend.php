@@ -9,9 +9,9 @@
  * that was distributed with this source code.
  */
 
-namespace Ernestdefoe\Mosaic;
+namespace ErnestDefoe\Mosaic;
 
-use Ernestdefoe\Mosaic\Api\MosaicForumAttributes;
+use ErnestDefoe\Mosaic\Api\MosaicForumAttributes;
 use Flarum\Api\Resource\ForumResource;
 use Flarum\Extend;
 

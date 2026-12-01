@@ -9,10 +9,10 @@
  * that was distributed with this source code.
  */
 
-namespace Ernestdefoe\Mosaic\Api;
+namespace ErnestDefoe\Mosaic\Api;
 
 use Carbon\Carbon;
-use Ernestdefoe\Mosaic\SupportTicket;
+use ErnestDefoe\Mosaic\SupportTicket;
 use Flarum\Discussion\Discussion;
 use Flarum\Http\UrlGenerator;
 use Flarum\User\User;

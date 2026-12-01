@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Mosaic\Tests\integration\forum;
+namespace ErnestDefoe\Mosaic\Tests\integration\forum;
 
 use Flarum\Testing\integration\RetrievesAuthorizedUsers;
 use Flarum\Testing\integration\TestCase;

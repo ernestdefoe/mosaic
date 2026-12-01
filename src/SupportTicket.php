@@ -9,7 +9,7 @@
  * that was distributed with this source code.
  */
 
-namespace Ernestdefoe\Mosaic;
+namespace ErnestDefoe\Mosaic;
 
 use Flarum\Database\AbstractModel;
 use Illuminate\Database\Eloquent\Builder;

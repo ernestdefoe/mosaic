@@ -9,7 +9,7 @@
  * that was distributed with this source code.
  */
 
-namespace Ernestdefoe\Mosaic\Api;
+namespace ErnestDefoe\Mosaic\Api;
 
 use Flarum\Api\Context;
 use Flarum\Api\Schema;

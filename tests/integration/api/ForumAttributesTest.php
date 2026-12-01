@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Mosaic\Tests\integration\api;
+namespace ErnestDefoe\Mosaic\Tests\integration\api;
 
 use Carbon\Carbon;
-use Ernestdefoe\Mosaic\Api\MosaicForumAttributes;
+use ErnestDefoe\Mosaic\Api\MosaicForumAttributes;
 use Flarum\Discussion\Discussion;
 use Flarum\Extension\ExtensionManager;
 use Flarum\Post\Post;
