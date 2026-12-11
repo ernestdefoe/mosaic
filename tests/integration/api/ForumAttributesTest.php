@@ -3,6 +3,7 @@
 namespace ErnestDefoe\Mosaic\Tests\integration\api;
 
 use Carbon\Carbon;
+use ErnestDefoe\Mosaic\Api\AddForumStatistics;
 use ErnestDefoe\Mosaic\Api\MosaicForumAttributes;
 use Flarum\Discussion\Discussion;
 use Flarum\Extension\ExtensionManager;
@@ -164,6 +165,31 @@ class ForumAttributesTest extends TestCase
     }
 
     /** linkrobins/support is not a dev dependency, so report it enabled to Mosaic alone. */
+    #[Test]
+    public function resolved_tickets_are_not_read_while_linkrobins_support_is_disabled()
+    {
+        $this->stubResolvedCount(5);
+
+        $this->assertNull($this->forum()['mosaicResolvedCount']);
+    }
+
+    #[Test]
+    public function resolved_tickets_are_read_while_linkrobins_support_is_enabled()
+    {
+        $this->stubResolvedCount(5);
+        $this->enableSupportExtension();
+
+        $this->assertSame(5, $this->forum()['mosaicResolvedCount']);
+    }
+
+    private function stubResolvedCount(int $count): void
+    {
+        $container = $this->app()->getContainer();
+        $stats = $this->createStub(AddForumStatistics::class);
+        $stats->method('resolvedTicketCount')->willReturn($count);
+        $container->instance(AddForumStatistics::class, $stats);
+    }
+
     private function enableSupportExtension(): void
     {
         $container = $this->app()->getContainer();

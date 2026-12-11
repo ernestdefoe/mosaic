@@ -90,6 +90,8 @@ app.initializers.add(
     // prepends MosaicHeroNav pills then delegates to the original blog
     // component. A plain object cannot be used here because Flarum's router
     // calls the static .component() method inherited from Component.
+    if (!('linkrobins-blog' in ((globalThis as any).flarum?.extensions || {}))) return;
+
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const routes = app.routes as any;
     const OriginalBlogComponent = routes?.['linkrobins-blog.index']?.component;

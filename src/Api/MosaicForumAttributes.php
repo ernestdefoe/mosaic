@@ -77,9 +77,12 @@ class MosaicForumAttributes
             Schema\Arr::make('mosaicOnlineUsers')
                 ->get(fn ($forum, Context $context) => $hideOnlineUsers ? [] : $this->stats->onlineUsers($context->getActor())),
 
+            /* Only with linkrobins/support enabled: its tickets table may outlive the extension. */
             Schema\Integer::make('mosaicResolvedCount')
                 ->nullable()
-                ->get(fn ($forum, Context $context) => $this->stats->resolvedTicketCount($context->getActor())),
+                ->get(fn ($forum, Context $context) => $this->extensions->isEnabled('linkrobins-support')
+                    ? $this->stats->resolvedTicketCount($context->getActor())
+                    : null),
 
             /* Forum-wide top contributors + trending discussions, computed and
              * cached server-side so the sidebar panels reflect the whole forum
