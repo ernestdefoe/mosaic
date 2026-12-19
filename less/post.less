@@ -163,7 +163,7 @@
    * the full card border is 3px-left, 1px on the other three sides. */
   &.Post--by-start-user,
   &.Post--firstPost {
-    border-left: 3px solid var(--colored-bg, var(--primary));
+    border-inline-start: 3px solid var(--colored-bg, var(--primary));
   }
 }
 
@@ -176,7 +176,8 @@
 
 .Post-side {
   flex: 0 0 96px;
-  padding: 22px 0 22px 22px;
+  padding-block: 22px;
+  padding-inline: 22px 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -231,7 +232,7 @@
 
   .item-user { display: flex; align-items: center; }
   .item-meta {
-    margin-left: auto;
+    margin-inline-start: auto;
     color: var(--text-muted);
     font-size: 12.5px;
   }
@@ -296,7 +297,8 @@
   align-items: center;
   gap: 4px;
   list-style: none;
-  margin: 0 0 0 8px;
+  margin-block: 0;
+  margin-inline: 8px 0;
   padding: 0;
   vertical-align: middle;
 }
@@ -337,11 +339,14 @@
   }
 
   blockquote {
-    border-left: 3px solid var(--primary);
+    border-inline-start: 3px solid var(--primary);
     background: var(--primary-ghost);
     padding: 10px 14px;
     margin: 12px 0;
-    border-radius: 0 var(--r-sm) var(--r-sm) 0;
+    border-start-start-radius: 0;
+    border-start-end-radius: var(--r-sm);
+    border-end-end-radius: var(--r-sm);
+    border-end-start-radius: 0;
     font-size: 13.75px;
     color: var(--text-secondary);
   }
@@ -441,7 +446,7 @@
 button.ReplyPlaceholder {
   display: block;
   width: 100%;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   background: var(--surface);
   border: 1px dashed var(--border-strong);
@@ -459,7 +464,8 @@ button.ReplyPlaceholder {
   .Post-container { padding: 0; }
   .Post-side {
     flex: 0 0 96px;
-    padding: 18px 0 18px 22px;
+    padding-block: 18px;
+    padding-inline: 22px 0;
   }
   .Post-side .Avatar {
     width: 40px;
@@ -590,8 +596,8 @@ nav.DiscussionPage-nav {
   .item-isBestAnswer {
     position: absolute !important;
     top: -1px !important;
-    left: -1px !important;
-    right: -1px !important;
+    inset-inline-start: -1px !important;
+    inset-inline-end: -1px !important;
     display: block !important;
     width: auto !important;
     height: 38px !important;
@@ -636,7 +642,7 @@ nav.DiscussionPage-nav {
   .item-isBestAnswer .BestAnswer--User {
     text-transform: none;
     letter-spacing: 0;
-    margin-left: 8px;
+    margin-inline-start: 8px;
     opacity: 0.8;
     font-weight: 500;
     font-size: 11px;
@@ -676,7 +682,7 @@ nav.DiscussionPage-nav {
 .DiscussionHero-badges {
   display: inline-flex;
   gap: 4px;
-  margin-left: 8px;
+  margin-inline-start: 8px;
 
   .Badge--bestAnswer {
     background: rgba(255, 255, 255, 0.22);

@@ -46,7 +46,8 @@
   background: var(--surface);
   border-radius: var(--r-md);
   box-shadow: var(--shadow-sm);
-  padding: 18px 48px 18px 26px;
+  padding-block: 18px;
+  padding-inline: 26px 48px;
   margin-bottom: 8px;
   transition: background 0.12s, border-color 0.15s;
 
@@ -71,12 +72,12 @@
   > .Avatar,
   > a > .Avatar,
   .DiscussionListItem-author {
-    margin-left: 0 !important;
+    margin-inline-start: 0 !important;
   }
 
   .DiscussionListItem-main {
     padding: 0;
-    margin-left: 12px;
+    margin-inline-start: 12px;
 
     /* Flex container so the title and tag pills share the first row.
        display:contents on .DiscussionListItem-info makes the <li>
@@ -165,7 +166,7 @@
   }
 
   .count {
-    margin-left: 6px;
+    margin-inline-start: 6px;
     opacity: 0.75;
     font-size: 12px;
   }
@@ -287,7 +288,7 @@
   -webkit-mask-image: none;
   margin: 0;
   top: auto;
-  right: auto;
+  inset-inline-end: auto;
   order: 0;
   align-self: center;
 }
